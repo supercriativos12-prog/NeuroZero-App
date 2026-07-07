@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="Estado Neutro — Método para recuperar o controle e viver com leveza.">
+<title>Estado Neutro — Método da Neutralidade Corporal</title>
+<style>
+/* =============================================
+   RESET & VARIÁVEIS — PALETA PRETA E DOURADA
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0A0A0A;
+  --bg2:      #0F0F0F;
+  --bg3:      #141414;
+  --surface:  #1A1A1A;
+  --surface2: #202020;
+  --border:   #2A2A2A;
+  --border2:  #333333;
+
+  --text:     #F5F0E8;
+  --text2:    #B8A88A;
+  --text3:    #6B5D4A;
+
+  --gold:     #C8963C;
+  --gold2:    #E8B84B;
+  --gold3:    #F5D170;
+  --goldbg:   rgba(200,150,60,.12);
+  --goldbdr:  rgba(200,150,60,.35);
+
+  --crisis:   #C8701A;
+  --crisisbg: rgba(200,112,26,.12);
+  --crisisbdr:rgba(200,112,26,.4);
+
+  --night:    #6A7FA8;
+
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+/* LIGHT MODE */
+body.light {
+  --bg:      #F0EBE0;
+  --bg2:     #E8E0D0;
+  --bg3:     #DDD5C2;
+  --surface: #FFFFFF;
+  --surface2:#F5EFE4;
+  --border:  #D8CEB8;
+  --border2: #C8BEA8;
+  --text:    #1A1208;
+  --text2:   #4A3C28;
+  --text3:   #8A7454;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.view {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: none;
+}
+.view.active { display: block; }
+.view.flex-col { display: none; flex-direction: column; }
+.view.flex-col.active { display: flex; }
+
+.scroll::-webkit-scrollbar { width: 4px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* =============================================
+   TIPOGRAFIA
+   ============================================= */
+h1 { font-family: var(--serif); font-size: 24px; font-weight: normal; line-height: 1.25; color: var(--text); }
+h2 { font-family: var(--serif); font-size: 20px; font-weight: normal; line-height: 1.3; color: var(--text); }
+h3 { font-family: var(--serif); font-size: 16px; font-weight: normal; color: var(--text); margin: 24px 0 10px; }
+p  { font-size: 15px; line-height: 1.75; color: var(--text2); margin-bottom: 14px; }
+
+.eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+}
+.label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--text3);
+}
+.gold-text {
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =============================================
+   BOTÕES
+   ============================================= */
+button { font-family: var(--sans); cursor: pointer; border: none; outline: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 12px 18px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600; transition: opacity .15s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn-gold  { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #0A0A0A; }
+.btn-ghost { background: var(--surface2); border: 1px solid var(--border2); color: var(--text2); }
+.btn-crisis{ background: linear-gradient(135deg, var(--crisis), var(--gold)); color: #0A0A0A; }
+.btn-full  { width: 100%; }
+
+.icon-btn {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); transition: all .15s; cursor: pointer; flex-shrink: 0;
+}
+.icon-btn:hover { border-color: var(--goldbdr); color: var(--gold); }
+
+/* =============================================
+   TOPBAR
+   ============================================= */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 18px; border-bottom: 1px solid var(--border);
+  background: var(--bg2); flex-shrink: 0;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+
+/* =============================================
+   NAV TABS (bottom)
+   ============================================= */
+.nav-tabs {
+  display: none; background: var(--bg2);
+  border-top: 1px solid var(--border); flex-shrink: 0;
+}
+.nav-tabs.visible { display: flex; }
+.nav-tab {
+  flex: 1; padding: 10px 4px 9px; font-size: 11px; font-weight: 600;
+  color: var(--text3); background: none;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  letter-spacing: .3px; transition: color .15s;
+}
+.nav-tab.active { color: var(--gold); }
+.nav-tab.active svg { filter: drop-shadow(0 0 5px rgba(200,150,60,.6)); }
+
+/* =============================================
+   FAB
+   ============================================= */
+.fab {
+  position: fixed; bottom: 74px; right: calc(50% - 224px);
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--crisis), var(--gold2));
+  display: none; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(200,112,26,.5); z-index: 50;
+}
+.fab.visible { display: flex; }
+
+/* =============================================
+   TOAST
+   ============================================= */
+#toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: var(--surface2); border: 1px solid var(--goldbdr);
+  color: var(--gold2); font-size: 13px; font-weight: 600;
+  padding: 10px 20px; border-radius: 99px; z-index: 200;
+  display: none; white-space: nowrap; letter-spacing: .3px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.5);
+}
+
+/* =============================================
+   CARDS
+   ============================================= */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+
+/* =============================================
+   PROGRESS BAR
+   ============================================= */
+.prog-bar { height: 3px; background: var(--border2); border-radius: 2px; overflow: hidden; margin-top: 5px; }
+.prog-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold3));
+  transition: width .5s ease;
+}
+
+/* =============================================
+   PHOTO ELEMENTS
+   ============================================= */
+.photo-banner {
+  width: 100%; height: 185px; object-fit: cover; display: block;
+  filter: brightness(.3) saturate(.4);
+}
+.photo-card { position: relative; border-radius: var(--radius); overflow: hidden; margin: 18px 0; }
+.photo-card img {
+  width: 100%; height: 175px; object-fit: cover; display: block;
+  filter: brightness(.35) saturate(.4);
+}
+.photo-card-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 14px 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+.photo-card-caption p { margin: 0; font-size: 13.5px; color: var(--gold3); line-height: 1.4; font-style: italic; }
+
+/* =============================================
+   BLOCKQUOTE
+   ============================================= */
+.blockquote {
+  border-left: 2px solid var(--gold);
+  padding: 8px 16px 8px 18px; margin: 20px 0;
+  font-family: var(--serif); font-size: 16px; font-style: italic;
+  color: var(--text); line-height: 1.6;
+  background: var(--goldbg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* =============================================
+   ANCHOR
+   ============================================= */
+.anchor {
+  background: var(--surface); border-left: 2px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 14px; margin: 8px 0;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.anchor p { font-family: var(--serif); font-size: 15px; font-style: italic; margin: 0; color: var(--text); line-height: 1.5; flex: 1; }
+.fav-btn { background: none; border: none; color: var(--text3); cursor: pointer; padding: 2px; flex-shrink: 0; transition: color .15s; }
+.fav-btn.saved { color: var(--gold); }
+
+/* =============================================
+   EXERCISE BOX
+   ============================================= */
+.ex-box {
+  background: var(--bg3); border: 1px solid var(--goldbdr);
+  border-radius: var(--radius); padding: 18px; margin: 22px 0;
+}
+.ex-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+
+/* CHIPS */
+.chip {
+  padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border2); background: var(--surface2); color: var(--text2);
+  cursor: pointer; display: inline-block; margin: 4px; transition: all .15s;
+}
+.chip.active { background: var(--goldbg); border-color: var(--goldbdr); color: var(--gold2); }
+
+/* CHECK ITEMS */
+.check-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.check-item:last-child { border: none; }
+.check-box {
+  width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border2);
+  flex-shrink: 0; margin-top: 1px; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; transition: all .15s;
+}
+.check-box.done { background: linear-gradient(135deg, var(--gold), var(--gold2)); border-color: var(--gold); }
+.check-text { font-size: 14px; color: var(--text2); line-height: 1.5; }
+.check-text.done { color: var(--text3); text-decoration: line-through; }
+
+/* STEP DOTS */
+.step-dots { display: flex; gap: 5px; margin-bottom: 16px; }
+.step-dot { height: 3px; flex: 1; border-radius: 2px; background: var(--border2); }
+.step-dot.done { background: linear-gradient(90deg, var(--gold), var(--gold3)); }
+
+/* QUIZ OPTIONS */
+.quiz-option {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 14px 16px; font-size: 14.5px;
+  color: var(--text); width: 100%; margin-bottom: 10px; text-align: left;
+  transition: all .15s;
+}
+.quiz-option:hover { border-color: var(--goldbdr); background: var(--goldbg); }
+
+/* MOOD BTNS */
+.mood-row { display: flex; justify-content: space-between; margin: 12px 0; }
+.mood-btn {
+  background: var(--surface2); border: 1.5px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 10px 5px; flex: 1; margin: 0 3px;
+  font-size: 20px; transition: all .15s; cursor: pointer;
+}
+.mood-btn.sel { background: var(--goldbg); border-color: var(--goldbdr); }
+
+/* BADGE */
+.badge-chip {
+  background: var(--goldbg); border: 1px solid var(--goldbdr); border-radius: 99px;
+  padding: 5px 11px; font-size: 11.5px; font-weight: 600; color: var(--gold2);
+  display: inline-flex; align-items: center; gap: 5px; margin: 2px;
+}
+
+/* JOURNAL */
+.journal-entry {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px;
+}
+.journal-date { font-size: 11px; color: var(--text3); margin-bottom: 6px; letter-spacing: .4px; }
+
+/* HOTSPOT */
+.hotspot {
+  position: absolute; width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold3));
+  border: 2px solid rgba(255,255,255,.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #0A0A0A; cursor: pointer;
+  transform: translate(-50%,-50%); transition: transform .15s;
+  box-shadow: 0 0 14px rgba(200,150,60,.5);
+}
+.hotspot:hover { transform: translate(-50%,-50%) scale(1.15); }
+.hs-tip {
+  position: absolute; background: rgba(10,10,10,.96);
+  border: 1px solid var(--goldbdr); border-radius: var(--radius-sm);
+  padding: 10px 13px; font-size: 12.5px; color: var(--text); max-width: 170px;
+  z-index: 5; pointer-events: none; opacity: 0; transition: opacity .2s; line-height: 1.4;
+}
+.hs-tip.show { opacity: 1; }
+
+/* SPOTLIGHT DOTS */
+.spot-dot { width: 16px; height: 16px; border-radius: 50%; transition: all .4s; }
+
+/* TIMER */
+.timer-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
+.timer-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 17px; color: var(--text); }
+
+/* MODAL */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 100;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal-sheet {
+  background: var(--bg2); border-radius: 20px 20px 0 0;
+  width: 100%; max-width: 480px; padding: 20px 20px 36px;
+  max-height: 90dvh; overflow-y: auto;
+  border-top: 1px solid var(--goldbdr);
+  box-shadow: 0 -8px 40px rgba(0,0,0,.6);
+}
+.modal-handle { width: 36px; height: 3px; background: var(--border2); border-radius: 2px; margin: 0 auto 18px; }
+
+/* BREATH ORB */
+@keyframes breathe-gold { 0%,100% { transform:scale(.65); box-shadow:0 0 10px rgba(200,150,60,.2); } 50% { transform:scale(1.12); box-shadow:0 0 30px rgba(200,150,60,.6); } }
+@keyframes slide-up { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fade-in  { from{opacity:0} to{opacity:1} }
+
+.fade-in  { animation: fade-in  .3s ease both; }
+.slide-up { animation: slide-up .35s ease both; }
+
+/* RING */
+.ring-wrap { position: relative; display: inline-block; }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* TEXTAREA */
+textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 10px 12px; font-size: 14px;
+  font-family: var(--sans); color: var(--text); resize: vertical; outline: none;
+  min-height: 72px;
+}
+textarea::placeholder { color: var(--text3); }
+
+/* =============================================
+   ONBOARDING WRAPPER
+   ============================================= */
+.onboard-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 28px; overflow-y: auto; }
+
+/* =============================================
+   READER TOPBAR
+   ============================================= */
+.reader-bar {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  border-bottom: 1px solid var(--border); background: var(--bg2); flex-shrink: 0;
+}
+
+/* =============================================
+   MEDIA: desktop centering
+   ============================================= */
+@media (min-width: 500px) {
+  .fab { right: calc(50% - 218px); }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ═══ TOPBAR ═══ -->
+  <div class="topbar">
+    <div class="logo">
+      <!-- Brain SVG -->
+      <svg width="28" height="28" viewBox="0 0 32 32" style="filter:drop-shadow(0 0 7px rgba(200,150,60,.7))">
+        <defs>
+          <linearGradient id="brain-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#C8963C"/>
+            <stop offset="100%" stop-color="#F5D170"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="16" cy="16" rx="12" ry="10" fill="none" stroke="url(#brain-g)" stroke-width="1.4"/>
+        <path d="M16 6 Q10 10 10 16 Q10 22 16 26" fill="none" stroke="url(#brain-g)" stroke-width="1.1"/>
+        <path d="M16 6 Q22 10 22 16 Q22 22 16 26" fill="none" stroke="url(#brain-g)" stroke-width="1.1"/>
+        <circle cx="16" cy="16" r="2.5" fill="url(#brain-g)"/>
+        <circle cx="16" cy="16" r="1" fill="white"/>
+      </svg>
+      <span>Estado <span class="gold-text">Neutro</span></span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="streak-badge" style="display:none;background:var(--goldbg);border:1px solid var(--goldbdr);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:600;color:var(--gold2)">🔥 <span id="streak-n">1</span> dias</span>
+      <button class="icon-btn" onclick="toggleDark()" id="dark-btn" title="Modo claro/escuro">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ VIEWS ═══ -->
+  <div id="v-onboard" class="view active" style="overflow-y:auto"></div>
+  <div id="v-home"    class="view" style="padding-bottom:80px"></div>
+  <div id="v-chapter" class="view flex-col" style="overflow:hidden"></div>
+  <div id="v-journal" class="view" style="padding:20px 18px 80px"></div>
+  <div id="v-library" class="view" style="padding:20px 18px 80px"></div>
+
+  <!-- ═══ NAV TABS ═══ -->
+  <nav class="nav-tabs" id="nav-tabs">
+    <button class="nav-tab active" onclick="goTab('home')" id="tab-home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Início
+    </button>
+    <button class="nav-tab" onclick="goTab('journal')" id="tab-journal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Diário
+    </button>
+    <button class="nav-tab" onclick="goTab('library')" id="tab-library">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      Âncoras
+    </button>
+  </nav>
+
+  <!-- ═══ FAB CRISE ═══ -->
+  <button class="fab" id="fab" onclick="openProto('crisis')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+  </button>
+
+  <div id="toast"></div>
+  <div id="overlay"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   ESTADO GLOBAL
+   ═══════════════════════════════════════════ */
+const S = {
+  dark: true,
+  quizStep: 0, quizAns: [],
+  progress: {}, favorites: [], journal: [],
+  crisisUses: 0, nightUses: 0,
+  selMood: 2,
+  avoidSel: [], extCount: 0, spotOn: false,
+  timerRunning: false, timerSec: 90, timerInt: null,
+  breathInt: null,
+};
+
+/* ═══════════════════════════════════════════
+   CONTEÚDO
+   ═══════════════════════════════════════════ */
+const PHOTOS = {
+  ch1:'https://images.unsplash.com/photo-1476611338391-6f395a0dd82e?w=700&auto=format&fit=crop&q=55',
+  ch2:'https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=700&auto=format&fit=crop&q=55',
+  ch3:'https://images.unsplash.com/photo-1454391304352-2bf4678b1a7a?w=700&auto=format&fit=crop&q=55',
+  ch4:'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=700&auto=format&fit=crop&q=55',
+  ch5:'https://images.unsplash.com/photo-1499728603263-13726abce5fd?w=700&auto=format&fit=crop&q=55',
+  ch6:'https://images.unsplash.com/photo-1526139334526-f591a54b477c?w=700&auto=format&fit=crop&q=55',
+  ch7:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&auto=format&fit=crop&q=55',
+};
+
+const CHAPTERS = [
+  { id:1, num:'01', photo:'ch1', title:'A primeira crise não te quebrou', sub:'Como esse aprendizado aconteceu', min:9,
+    anchors:['Eu não estou quebrado. Meu alarme só aprendeu uma lição errada.','Intensidade não é igual a perigo.'] },
+  { id:2, num:'02', photo:'ch2', title:'Como o corpo aprende a ter medo de si mesmo', sub:'Por que você sente mais o que monitora mais', min:10,
+    anchors:['Eu sinto mais o que monitoro mais.','Checar não resolve a dúvida — ensina que ela era válida.'] },
+  { id:3, num:'03', photo:'ch3', title:'Quando o controle vira o problema', sub:'O erro invisível que piora tudo', min:9,
+    anchors:['O alívio de hoje pode financiar o medo de amanhã.','Cuidado real não nasce do medo da sensação.'] },
+  { id:4, num:'04', photo:'ch4', title:'Espiritualidade e introspecção como gatilho', sub:'Por que meditação pode piorar a ansiedade', min:8,
+    anchors:['Nem toda atenção interna é cura. Às vezes é gasolina.','Posso me reconectar olhando para fora, não só para dentro.'] },
+  { id:5, num:'05', photo:'ch5', title:'O método da neutralidade corporal', sub:'Não lutar · Não evitar · Não corrigir', min:12,
+    anchors:['Não lutar. Não evitar. Não corrigir.','Não estou fazendo a sensação sumir — estou ensinando que ela é segura.'] },
+  { id:6, num:'06', photo:'ch6', title:'Como sair do ciclo na prática', sub:'Regras simples para o dia a dia', min:11,
+    anchors:['90 segundos. Só isso. Não preciso fazer nada além de esperar.','Volto para o que estava fazendo. A sensação pode vir junto.'] },
+  { id:7, num:'—',  photo:'ch7', title:'Conclusão — O que muda a partir daqui', sub:'Progresso real e como reconhecê-lo', min:5,
+    anchors:['Agora eu conheço o mecanismo. E mecanismos podem ser trabalhados.'] },
+];
+
+const BODY = {
+  1:[
+    {t:'p',v:'Provavelmente você consegue se lembrar do dia. Um coração que de repente parecia alto demais. Uma tontura que não ia embora. E junto com a sensação física, um pensamento que mudou tudo: "alguma coisa está muito errada comigo."'},
+    {t:'p',v:'Esse foi o momento. Não a sensação em si — sensações no corpo acontecem o tempo todo, a maioria delas ignorada. O que mudou foi a interpretação. Naquele instante, seu cérebro fez um cálculo rápido, automático: isso é perigo.'},
+    {t:'h3',v:'O erro de cálculo que não é culpa sua'},
+    {t:'p',v:'Seu cérebro não tem como saber, em tempo real, se uma sensação física é perigosa ou inofensiva. Ele só tem acesso a sinais — frequência cardíaca, tensão muscular, padrão de respiração — e precisa decidir, em milissegundos, o que esses sinais significam.'},
+    {t:'hotspot'},
+    {t:'p',v:'O problema é que essa regra é aplicada hoje a situações sem perigo real nenhum. Um café forte. Uma noite mal dormida. Todos produzem sensações físicas muito parecidas com as de uma ameaça — e o cérebro, fiel à regra antiga, reage como se fosse uma.'},
+    {t:'ex',id:'timeline'},
+    {t:'h3',v:'Por que ansiedade não é o mesmo que perigo'},
+    {t:'p',v:'A intensidade de uma sensação física diz quanto seu sistema nervoso está ativado. Ela não diz nada sobre se existe uma ameaça real. Um ataque de pânico pode produzir sensações tão intensas quanto um infarto — sem que exista nenhum risco cardíaco. A intensidade é real. O perigo, na grande maioria dos casos, não é.'},
+    {t:'quote',v:'Você não está quebrado. Seu sistema de alarme aprendeu uma lição errada, numa situação de muita intensidade emocional, e desde então está apenas protegendo você de algo que, na maior parte das vezes, não é uma ameaça.'},
+  ],
+  2:[
+    {t:'p',v:'Depois da primeira crise, algo muda na sua relação com o próprio corpo. Antes, você praticamente não notava sua respiração, seus batimentos, a temperatura das suas mãos. Depois da crise, uma nova função entra em ação: monitoramento.'},
+    {t:'photocard',img:'ch2',cap:'O monitoramento constante do corpo mantém o sistema de alarme em estado de prontidão permanente.'},
+    {t:'h3',v:'O efeito holofote'},
+    {t:'p',v:'Imagine um quarto escuro. Se você acender uma lanterna e apontar para um canto específico, vai enxergar cada detalhe daquele canto. O resto do quarto continua lá, mas você não vê nada dele. É isso que o monitoramento corporal faz.'},
+    {t:'ex',id:'spotlight'},
+    {t:'h3',v:'O papel da checagem'},
+    {t:'p',v:'Medir a pressão. Contar os batimentos. Pesquisar sintomas. Cada uma dessas ações parece uma forma de obter segurança. E de fato, ela traz um alívio — mas um alívio muito curto, que dura minutos, às vezes segundos.'},
+    {t:'quote',v:'A checagem não resolve a dúvida. Ela ensina o cérebro que a dúvida era válida.'},
+  ],
+  3:[
+    {t:'p',v:'Existe uma lista quase universal de estratégias que pessoas com ansiedade somática adotam: cortar café, evitar exercício, tomar suplementos, evitar lugares cheios. O problema não está em nenhuma delas isoladamente. Está no padrão que elas formam juntas.'},
+    {t:'h3',v:'A lógica do evitamento'},
+    {t:'p',v:'Por trás de cada item evitado existe a mesma ideia: "se eu evitar o que ativa sensações, vou ter menos crises". É uma lógica intuitiva. E funciona — no curto prazo. O que não é visível é o custo: cada vez que você evita algo, você ensina ao cérebro que aquela coisa era perigosa.'},
+    {t:'ex',id:'avoidmap'},
+    {t:'photocard',img:'ch3',cap:'A evitação que começa pequena tende a se expandir para cada vez mais áreas da vida.'},
+    {t:'quote',v:'A pergunta não é "isso é saudável?". É "por que estou fazendo isso — por cuidado real, ou porque tenho medo do que acontece se eu não fizer?"'},
+  ],
+  4:[
+    {t:'p',v:'Esse é o capítulo mais inesperado do guia. Se você já tentou meditação ou respiração consciente e percebeu que piorava as coisas em vez de ajudar, este capítulo é especialmente para você.'},
+    {t:'h3',v:'Por que "olhar para dentro" pode disparar o alarme'},
+    {t:'p',v:'A maioria das práticas de meditação pede uma coisa: direcione a atenção para dentro do corpo. Para alguém cujo cérebro já aprendeu a associar atenção interna com perigo, essa instrução é um pedido para fazer exatamente a coisa que mantém o ciclo ativo.'},
+    {t:'quote',v:'Nem toda atenção interna é cura. Quando o sistema já está em alerta, atenção interna sem estrutura é gasolina.'},
+    {t:'ex',id:'external'},
+    {t:'photocard',img:'ch4',cap:'Atenção ao ambiente externo — sons, texturas, objetos — é uma forma de ancoragem que não alimenta o ciclo.'},
+  ],
+  5:[
+    {t:'p',v:'Chegamos ao centro deste guia. Este capítulo apresenta a alternativa: três princípios que, juntos, formam o que chamamos de neutralidade corporal. Não é uma técnica de relaxamento. É uma mudança na forma como você se relaciona com qualquer sensação que apareça.'},
+    {t:'h3',v:'Por que "neutralidade" e não "calma"'},
+    {t:'p',v:'Neutralidade é uma meta diferente da calma. Não é sentir-se bem. É deixar de reagir como se a sensação fosse uma emergência — independentemente de ela desaparecer rápido, devagar, ou nem desaparecer.'},
+    {t:'ex',id:'triangle'},
+    {t:'h3',v:'Princípio 1 — Não lutar'},
+    {t:'p',v:'Lutar significa tentar fazer a sensação parar imediatamente. Cada uma dessas reações comunica ao cérebro: essa sensação é uma ameaça que precisa ser combatida agora. Não lutar significa permitir que a sensação esteja presente sem tentar apagá-la à força.'},
+    {t:'h3',v:'Princípio 2 — Não evitar'},
+    {t:'p',v:'Não evitar significa continuar fazendo o que você estava fazendo quando a sensação apareceu, sempre que for seguro. Esse é, frequentemente, o princípio mais difícil de aplicar — e exatamente por isso é o mais poderoso.'},
+    {t:'h3',v:'Princípio 3 — Não corrigir'},
+    {t:'p',v:'Não corrigir significa resistir ao impulso de checar, medir, pesquisar ou perguntar para alguém se está tudo bem. Cada checagem reforça a ideia de que a sensação merecia atenção especial.'},
+    {t:'quote',v:'Você não está tentando fazer a sensação ir embora mais rápido. Está ensinando ao seu cérebro que ela nunca precisou de uma resposta de emergência.'},
+    {t:'photocard',img:'ch5',cap:'A neutralidade não é a ausência de sensação — é a mudança do que você faz quando ela aparece.'},
+  ],
+  6:[
+    {t:'p',v:'Este capítulo traduz os três princípios do método em ações concretas — o que fazer no momento exato em que uma sensação aparece, seja num dia comum, numa crise aguda, ou de madrugada.'},
+    {t:'h3',v:'A regra dos 90 segundos'},
+    {t:'p',v:'Quando uma sensação física dispara o alarme, existe um impulso quase irresistível de agir imediatamente. A regra dos 90 segundos é simples: antes de fazer qualquer coisa, espere 90 segundos. Esse número não é arbitrário — é o tempo que uma onda de ativação fisiológica leva para começar a baixar naturalmente.'},
+    {t:'ex',id:'timer90'},
+    {t:'h3',v:'Quando a checagem bater: a técnica do adiamento'},
+    {t:'p',v:'Resistir completamente ao impulso de checar pode parecer impossível no início. Uma alternativa é o adiamento: em vez de proibir a checagem, adie-a. "Vou medir, mas daqui a 20 minutos." Na maioria das vezes, quando os 20 minutos passam, o impulso já diminuiu.'},
+    {t:'photocard',img:'ch6',cap:'Cada vez que você espera em vez de checar, você ensina que a urgência era menor do que parecia.'},
+    {t:'h3',v:'Regras gerais para o dia a dia'},
+    {t:'cl',items:['Pare de medir o que não foi recomendado por um médico para medição rotineira.','Quando notar monitoramento automático, perceba sem se criticar — redirecione para o externo.','Reintroduza, aos poucos, o que foi evitado por medo da sensação.','Celebre não ter checado, não ter evitado, não ter lutado — esses são os sinais reais de progresso.']},
+    {t:'quote',v:'Progresso não é "não senti nada". É o que você faz depois que a sensação aparece.'},
+  ],
+  7:[
+    {t:'p',v:'Se você chegou até aqui, já entende algo que a maioria das pessoas presas nesse ciclo nunca chega a entender de forma clara: a ansiedade somática não é uma falha do seu corpo. É um sistema de proteção fazendo exatamente o que aprendeu a fazer — só que mirando em um alvo que não é uma ameaça real.'},
+    {t:'photocard',img:'ch7',cap:'A chegada aqui não é o fim — é o começo de uma relação diferente com o próprio corpo.'},
+    {t:'h3',v:'O que esperar daqui para frente'},
+    {t:'p',v:'Mudar a relação com o próprio corpo não acontece da noite para o dia. Os primeiros sinais de progresso costumam ser sutis: uma crise que dura um pouco menos. Um dia em que você notou o impulso de checar e não checou. Uma noite em que acordou às 3h e voltou a dormir sem entrar em pânico total.'},
+    {t:'quote',v:'O objetivo nunca foi eliminar a sensação. Foi parar de tratá-la como uma emergência. Quando isso acontece, a sensação perde o poder que tinha sobre suas decisões.'},
+    {t:'ex',id:'commitment'},
+    {t:'p',v:'Esse material não foi pensado para ser lido uma vez e guardado. Volte ao protocolo de crise sempre que precisar. Você não está mais sozinho tentando adivinhar o que está acontecendo. Agora você conhece o mecanismo. E mecanismos, ao contrário de defeitos, podem ser trabalhados.'},
+  ],
+};
+
+const KEYPTS = {
+  1:['Intensidade da sensação não é igual a gravidade do risco.','O cérebro aprende padrões — e padrões podem ser desfeitos.','Exames normais não resolvem o ciclo porque o aprendizado de medo não é racional.'],
+  2:['Monitorar o corpo não detecta mais perigo — apenas desliga o filtro.','Cada checagem ensina o cérebro que a dúvida era válida.','A reação fica mais rápida a cada episódio de medo (sensibilização).'],
+  3:['Evitar reduz crises no curto prazo, mas alimenta o ciclo a médio prazo.','A lista do que é evitado tende a crescer automaticamente.','Pergunta-chave: estou agindo por cuidado real, ou por medo da sensação?'],
+  4:['Meditações de atenção interna podem disparar o alarme.','Práticas de foco externo são mais seguras enquanto o ciclo está ativo.','Introspecção profunda pode ser retomada depois que o ciclo estabilizar.'],
+  5:['Não lutar: permitir a sensação sem tentar apagá-la à força.','Não evitar: continuar a atividade que estava fazendo.','Não corrigir: resistir ao impulso de checar, medir ou pesquisar.'],
+  6:['Regra dos 90 segundos: espere antes de reagir.','Adiar a checagem reduz a urgência gradualmente.','Progresso não é "não senti nada" — é o que você faz depois que sente.'],
+  7:['Progresso aparece em sinais pequenos: crises mais curtas, menos checagens.','Este guia é uma referência viva — volte sempre que precisar.','Apoio profissional complementa o método, nunca o substitui.'],
+};
+
+const CRISIS_STEPS = [
+  {ti:'Nomeie sem julgar',tx:'"Isso é uma onda de ansiedade." Não: "algo está errado comigo."'},
+  {ti:'Pés no chão',tx:'Sinta o contato físico real do seu corpo com a superfície. Foco externo, não interno.'},
+  {ti:'5 coisas visíveis',tx:'Nomeie, em silêncio, cinco objetos que você consegue ver agora.'},
+  {ti:'Não cheque nada',tx:'Nem pulso, nem pressão, nem celular. A checagem mantém o ciclo.'},
+  {ti:'Permita, não combata',tx:'"Essa onda pode estar aqui. Ela vai passar sozinha."'},
+  {ti:'Continue com propósito',tx:'Se for seguro, volte à atividade. A sensação pode vir junto.'},
+];
+const NIGHT_STEPS = [
+  {ti:'Não acenda luz forte',tx:'Luz e tela aumentam o alerta e abrem porta para pesquisar sintomas.'},
+  {ti:'Mude de posição devagar',tx:'Sem levantar. Isso já ajuda a regular o sistema nervoso.'},
+  {ti:'90 segundos — espere',tx:'Não cheque o pulso. Não meça nada. Apenas aguarde.'},
+  {ti:'Três sons do ambiente',tx:'O ventilador, o relógio, um carro lá fora. Atenção externa.'},
+  {ti:'Lembrete simples',tx:'"Já passei por isso antes e passou. Vai passar de novo."'},
+  {ti:'Se o sono não voltar',tx:'Tudo bem ficar acordado sentindo a sensação — sem checagem — até ceder naturalmente.'},
+];
+const QUIZ = [
+  {q:'Com que frequência você checa o corpo (pulso, pressão, respiração)?', opts:['Várias vezes ao dia','Algumas vezes por semana','Raramente ou nunca']},
+  {q:'Você evita situações por medo das sensações que causam?', opts:['Sim, várias coisas','Sim, uma ou duas','Não evito nada']},
+  {q:'Quando as crises costumam ser piores?', opts:['De madrugada (3h–5h)','Durante o dia, sem padrão','Em situações sociais']},
+];
+
+/* ═══════════════════════════════════════════
+   UTILITÁRIOS
+   ═══════════════════════════════════════════ */
+function svgi(d, s=18, c='currentColor'){
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+}
+const IC = {
+  arR:'M5 12h14M13 6l6 6-6 6', arL:'M19 12H5M11 18l-6-6 6-6',
+  check:'M20 6 9 17l-5-5', book:'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z',
+  x:'M18 6 6 18M6 6l12 12', zap:'M13 2 3 14h7l-1 8 10-12h-7l1-8z',
+  moon:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',
+  sun:'M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7z',
+  flag:'M4 22V2M4 4h14l-3 5 3 5H4', star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+};
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
+}
+
+function pct(){ return Math.round(CHAPTERS.map(c=>S.progress[c.id]||0).reduce((a,b)=>a+b,0)/CHAPTERS.length); }
+function doneCount(){ return CHAPTERS.filter(c=>(S.progress[c.id]||0)>=100).length; }
+
+/* ═══════════════════════════════════════════
+   DARK MODE
+   ═══════════════════════════════════════════ */
+function toggleDark(){
+  S.dark=!S.dark;
+  document.body.classList.toggle('light',!S.dark);
+  document.getElementById('dark-btn').innerHTML = S.dark
+    ? svgi(IC.sun,15)
+    : svgi(IC.moon,15);
+}
+
+/* ═══════════════════════════════════════════
+   NAVEGAÇÃO
+   ═══════════════════════════════════════════ */
+function showView(v){
+  document.querySelectorAll('.view').forEach(el=>{
+    el.classList.remove('active');
+    if(el.classList.contains('flex-col')) el.style.display='none';
+  });
+  const el=document.getElementById('v-'+v);
+  if(el){
+    el.classList.add('active');
+    if(el.classList.contains('flex-col')) el.style.display='flex';
+  }
+  const showNav = v!=='onboard' && v!=='chapter';
+  document.getElementById('nav-tabs').classList.toggle('visible', showNav);
+  document.getElementById('fab').classList.toggle('visible', v!=='onboard');
+  ['home','journal','library'].forEach(t=>{
+    document.getElementById('tab-'+t)?.classList.toggle('active',t===v);
+  });
+}
+
+function goTab(tab){
+  if(tab==='home')    renderHome();
+  if(tab==='journal') renderJournal();
+  if(tab==='library') renderLibrary();
+  showView(tab);
+}
+
+/* ═══════════════════════════════════════════
+   ONBOARDING
+   ═══════════════════════════════════════════ */
+function renderOnboard(){
+  const el=document.getElementById('v-onboard');
+  const q=QUIZ[S.quizStep];
+  el.innerHTML=`
+  <div class="onboard-wrap">
+    ${S.quizStep===0?`
+      <div style="position:relative;border-radius:16px;overflow:hidden;margin-bottom:24px;height:170px">
+        <img src="${PHOTOS.ch1}" style="width:100%;height:170px;object-fit:cover;filter:brightness(.25) saturate(.3)" alt="">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+          <svg width="52" height="52" viewBox="0 0 32 32" style="filter:drop-shadow(0 0 10px rgba(200,150,60,.8))">
+            <defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C8963C"/><stop offset="100%" stop-color="#F5D170"/></linearGradient></defs>
+            <ellipse cx="16" cy="16" rx="12" ry="10" fill="none" stroke="url(#og)" stroke-width="1.4"/>
+            <path d="M16 6 Q10 10 10 16 Q10 22 16 26" fill="none" stroke="url(#og)" stroke-width="1.1"/>
+            <path d="M16 6 Q22 10 22 16 Q22 22 16 26" fill="none" stroke="url(#og)" stroke-width="1.1"/>
+            <circle cx="16" cy="16" r="2.5" fill="url(#og)"/>
+            <circle cx="16" cy="16" r="1" fill="white"/>
+          </svg>
+          <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase">Bem-vindo ao</div>
+          <h1 style="font-size:26px;text-align:center">Estado <span class="gold-text">Neutro</span></h1>
+          <p style="font-size:13px;color:var(--text2);margin:0">Método para recuperar o controle e viver com leveza.</p>
+        </div>
+      </div>
+      <p style="font-size:14px;color:var(--text2);text-align:center;margin-bottom:4px">Três perguntas rápidas para personalizar sua jornada.</p>
+    `:''}
+    <div class="step-dots" style="margin-bottom:18px">
+      ${QUIZ.map((_,i)=>`<div class="step-dot ${i<S.quizStep?'done':''}" style="${i===S.quizStep?'background:linear-gradient(90deg,var(--gold),var(--gold3))':''}"></div>`).join('')}
+    </div>
+    <p style="font-size:10px;color:var(--text3);margin-bottom:8px;letter-spacing:.5px">PERGUNTA ${S.quizStep+1} DE ${QUIZ.length}</p>
+    <h2 style="margin-bottom:18px">${q.q}</h2>
+    ${q.opts.map(o=>`<button class="quiz-option" onclick="qAns('${o.replace(/'/g,"\\'")}')"><span>${o}</span>${svgi(IC.arR,15,'var(--text3)')}</button>`).join('')}
+  </div>
+  <p style="font-size:11px;color:var(--text3);text-align:center;padding:0 28px 24px">Este guia não substitui acompanhamento médico ou psicológico.</p>`;
+}
+
+function qAns(opt){
+  S.quizAns.push(opt); S.quizStep++;
+  if(S.quizStep>=QUIZ.length){
+    document.getElementById('streak-badge').style.display='flex';
+    renderHome(); showView('home');
+  } else renderOnboard();
+}
+
+/* ═══════════════════════════════════════════
+   HOME
+   ═══════════════════════════════════════════ */
+function renderHome(){
+  const p=pct(), d=doneCount();
+  const r=52, c=2*Math.PI*r, off=c-(p/100)*c;
+  const note=personalNote();
+  const el=document.getElementById('v-home');
+  el.innerHTML=`
+  <!-- Hero -->
+  <div style="position:relative;height:155px;overflow:hidden">
+    <img src="${PHOTOS.ch5}" style="width:100%;height:155px;object-fit:cover;filter:brightness(.22) saturate(.3)" alt="">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,150,60,.06),transparent)"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,var(--bg))"></div>
+    <!-- Gold wave decoration -->
+    <svg style="position:absolute;bottom:18px;left:0;width:100%;opacity:.22" viewBox="0 0 400 28" preserveAspectRatio="none" height="28">
+      <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C8963C" stop-opacity="0"/><stop offset="50%" stop-color="#F5D170"/><stop offset="100%" stop-color="#C8963C" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 14 Q100 2 200 14 T400 14" fill="none" stroke="url(#wg)" stroke-width="2"/>
+    </svg>
+    <div style="position:absolute;top:18px;left:18px">
+      <div class="eyebrow">Seu progresso</div>
+      <h1 style="font-size:19px">O ciclo pode ser interrompido.</h1>
+    </div>
+  </div>
+
+  <div style="padding:0 18px">
+    ${note?`<div style="background:var(--goldbg);border:1px solid var(--goldbdr);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:13.5px;color:var(--text2);line-height:1.5">${note}</div>`:''}
+
+    <!-- Stats + ring -->
+    <div style="display:flex;align-items:center;gap:16px;margin:16px 0 4px">
+      <div class="ring-wrap" style="width:90px;height:90px;flex-shrink:0">
+        <svg width="90" height="90" viewBox="0 0 120 120">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C8963C"/><stop offset="100%" stop-color="#F5D170"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--border2)" stroke-width="7"/>
+          <circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#rg)" stroke-width="7" stroke-linecap="round"
+            stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .6s"/>
+        </svg>
+        <div class="ring-center">
+          <span style="font-family:var(--serif);font-size:18px;color:var(--text)">${p}%</span>
+          <span style="font-size:9px;color:var(--text3);letter-spacing:.4px">jornada</span>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div style="display:flex;gap:20px;margin-bottom:10px">
+          <div><div style="font-size:20px;font-family:var(--serif);color:var(--text)">${d}</div><div style="font-size:10px;color:var(--text3)">módulos</div></div>
+          <div><div style="font-size:20px;font-family:var(--serif);color:var(--text)">${S.crisisUses+S.nightUses}</div><div style="font-size:10px;color:var(--text3)">protocolos</div></div>
+          <div><div style="font-size:20px;font-family:var(--serif);color:var(--text)">${S.favorites.length}</div><div style="font-size:10px;color:var(--text3)">âncoras</div></div>
+        </div>
+        ${badges()}
+      </div>
+    </div>
+
+    <!-- Heartbeat line -->
+    <div style="margin:12px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px">
+      <div style="font-size:10px;color:var(--text3);margin-bottom:8px;letter-spacing:.5px">ATIVIDADE DO SISTEMA NERVOSO</div>
+      <svg width="100%" height="34" viewBox="0 0 300 34" preserveAspectRatio="none">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C8963C" stop-opacity=".2"/><stop offset="50%" stop-color="#F5D170"/><stop offset="100%" stop-color="#C8963C" stop-opacity=".2"/></linearGradient></defs>
+        <polyline points="0,17 25,17 35,4 45,30 55,4 65,26 75,17 115,17 125,11 135,21 145,17 185,17 195,7 205,27 215,13 225,17 300,17"
+          fill="none" stroke="url(#hg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Quick actions -->
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <button class="btn btn-crisis btn-full" onclick="openProto('crisis')" style="flex:1;font-size:13px">
+        ${svgi(IC.zap,15,'#0A0A0A')} Crise agora
+      </button>
+      <button class="btn btn-ghost btn-full" onclick="openProto('night')" style="flex:1;font-size:13px;color:var(--night);border-color:rgba(106,127,168,.3)">
+        ${svgi(IC.moon,15,'var(--night)')} Noturno
+      </button>
+    </div>
+
+    <!-- Chapters -->
+    <div class="label" style="margin-bottom:12px">Módulos do método</div>
+    ${CHAPTERS.map(ch=>chRow(ch)).join('')}
+    <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:20px;padding-bottom:8px">Este guia não substitui acompanhamento médico ou psicológico.</p>
+  </div>`;
+}
+
+function personalNote(){
+  const [a,b,c]=S.quizAns;
+  if(c&&c.includes('madrugada')) return '💙 Suas crises costumam ser piores de madrugada — o <strong style="color:var(--gold2)">Protocolo Noturno</strong> foi feito exatamente para esse momento.';
+  if(a&&a.includes('Várias'))    return '💡 Você checa o corpo várias vezes ao dia — o <strong style="color:var(--gold2)">Módulo 02</strong> explica exatamente por que isso mantém o ciclo ativo.';
+  if(b&&b.includes('Sim'))       return '💡 Você evita situações por medo das sensações — o <strong style="color:var(--gold2)">Módulo 03</strong> mostra por que isso tende a crescer com o tempo.';
+  return null;
+}
+
+function badges(){
+  const bs=[];
+  if(doneCount()>=1) bs.push(`<span class="badge-chip">${svgi(IC.star,11,'var(--gold)')} Primeiro passo</span>`);
+  if(doneCount()>=7) bs.push(`<span class="badge-chip">${svgi(IC.flag,11,'var(--gold)')} Guia completo</span>`);
+  if(S.crisisUses>=1) bs.push(`<span class="badge-chip">${svgi(IC.zap,11,'var(--gold)')} Atravessou a onda</span>`);
+  if(S.favorites.length>=3) bs.push(`<span class="badge-chip">${svgi(IC.book,11,'var(--gold)')} Colecionador</span>`);
+  return bs.length ? `<div>${bs.join('')}</div>` : '';
+}
+
+function chRow(ch){
+  const p=S.progress[ch.id]||0, done=p>=100;
+  return `
+  <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface);border:1px solid ${done?'var(--goldbdr)':'var(--border)'};border-radius:12px;margin-bottom:10px;cursor:pointer;transition:border-color .2s" onclick="openChapter(${ch.id})">
+    <div style="position:relative;width:50px;height:50px;border-radius:10px;overflow:hidden;flex-shrink:0">
+      <img src="${PHOTOS[ch.photo]}" style="width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.4)" onerror="this.parentElement.style.background='var(--surface2)'" alt="">
+      ${done
+        ? `<div style="position:absolute;inset:0;background:rgba(200,150,60,.3);display:flex;align-items:center;justify-content:center">${svgi(IC.check,16,'#F5D170')}</div>`
+        : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gold);font-family:var(--serif)">${ch.num}</div>`}
+    </div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13.5px;font-weight:600;color:var(--text);font-family:var(--serif);line-height:1.3;margin-bottom:2px">${ch.title}</div>
+      <div style="font-size:11.5px;color:var(--text3)">${ch.min} min de leitura</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${p}%"></div></div>
+    </div>
+    ${svgi(IC.arR,14,'var(--text3)')}
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════
+   CHAPTER READER
+   ═══════════════════════════════════════════ */
+function openChapter(id){
+  S.currentChapter=id; S.spotOn=false; S.avoidSel=[]; S.extCount=0;
+  renderChapter(id); showView('chapter');
+}
+
+function renderChapter(id){
+  const ch=CHAPTERS.find(c=>c.id===id);
+  const blocks=BODY[id]||[];
+  const p=S.progress[id]||0;
+  const idx=CHAPTERS.findIndex(c=>c.id===id);
+  const prev=CHAPTERS[idx-1], next=CHAPTERS[idx+1];
+  const el=document.getElementById('v-chapter');
+  el.innerHTML=`
+  <div class="reader-bar">
+    <button class="icon-btn" onclick="goTab('home')">${svgi(IC.arL,16)}</button>
+    <div style="flex:1;margin:0 10px">
+      <div style="font-size:10px;color:var(--text3);margin-bottom:4px;letter-spacing:.5px">MÓDULO ${ch.num} · ${ch.min} MIN</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${p}%" id="rfill"></div></div>
+    </div>
+    <span style="font-size:12px;color:var(--gold);font-weight:600" id="rpct">${p}%</span>
+  </div>
+  <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch" id="rscroll" onscroll="rScroll(this,${id})">
+    <div style="position:relative">
+      <img src="${PHOTOS[ch.photo]}" class="photo-banner" onerror="this.style.display='none'" alt="">
+      <svg style="position:absolute;bottom:0;left:0;width:100%;opacity:.2" viewBox="0 0 400 24" preserveAspectRatio="none" height="24">
+        <defs><linearGradient id="pw" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C8963C" stop-opacity="0"/><stop offset="50%" stop-color="#F5D170"/><stop offset="100%" stop-color="#C8963C" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 12 Q100 2 200 12 T400 12" fill="none" stroke="url(#pw)" stroke-width="2"/>
+      </svg>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(transparent,var(--bg))"></div>
+    </div>
+    <div style="padding:18px 18px 80px">
+      <div class="eyebrow">Módulo ${ch.num}</div>
+      <h1 style="margin-bottom:6px">${ch.title}</h1>
+      <p style="font-size:13.5px;margin-bottom:22px;color:var(--gold);font-family:var(--serif);font-style:italic">${ch.sub}</p>
+      ${blocks.map(b=>renderBlock(b)).join('')}
+      <!-- Anchors -->
+      <div style="margin-top:26px">
+        <div class="label" style="margin-bottom:10px">Frases para guardar</div>
+        ${ch.anchors.map(a=>renderAnchor(a)).join('')}
+      </div>
+      <!-- Key points -->
+      <div style="background:var(--surface);border:1px solid var(--goldbdr);border-radius:14px;padding:18px;margin-top:22px">
+        <div class="label" style="margin-bottom:12px">✦ Pontos-chave</div>
+        ${(KEYPTS[id]||[]).map(k=>`<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start">
+          <div style="width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:9px;flex-shrink:0"></div>
+          <p style="margin:0;font-size:14px;line-height:1.6">${k}</p></div>`).join('')}
+      </div>
+      <!-- Mark done button -->
+      <button class="btn btn-full ${p>=100?'btn-ghost':'btn-gold'}" style="margin-top:18px" onclick="markDone(${id})">
+        ${p>=100 ? svgi(IC.check,15,'var(--text3)')+' Módulo concluído' : 'Marcar como concluído'}
+      </button>
+      <!-- Prev / Next -->
+      <div style="display:flex;gap:10px;margin-top:14px">
+        ${prev?`<button class="btn btn-ghost" style="flex:1;font-size:13px" onclick="openChapter(${prev.id})">${svgi(IC.arL,14)} ${prev.num}</button>`:'<div style="flex:1"></div>'}
+        ${next?`<button class="btn btn-ghost" style="flex:1;font-size:13px" onclick="openChapter(${next.id})">${next.num} ${svgi(IC.arR,14)}</button>`:'<div style="flex:1"></div>'}
+      </div>
+    </div>
+  </div>`;
+  initExercises(id);
+}
+
+function rScroll(el,id){
+  const max=el.scrollHeight-el.clientHeight;
+  if(max<=0) return;
+  const p=Math.min(100,Math.round((el.scrollTop/max)*100));
+  S.progress[id]=Math.max(S.progress[id]||0,p);
+  const f=document.getElementById('rfill'), l=document.getElementById('rpct');
+  if(f) f.style.width=p+'%';
+  if(l) l.textContent=p+'%';
+}
+
+function markDone(id){
+  const was=(S.progress[id]||0)>=100;
+  S.progress[id]=100;
+  if(!was) toast('Módulo concluído ✦');
+  renderChapter(id);
+}
+
+function renderBlock(b){
+  if(b.t==='p')        return `<p>${b.v}</p>`;
+  if(b.t==='h3')       return `<h3>${b.v}</h3>`;
+  if(b.t==='quote')    return `<div class="blockquote">${b.v}</div>`;
+  if(b.t==='photocard')return `<div class="photo-card"><img src="${PHOTOS[b.img]}" onerror="this.style.display='none'" alt=""><div class="photo-card-caption"><p>${b.cap}</p></div></div>`;
+  if(b.t==='hotspot')  return `<div id="hs-wrap"></div>`;
+  if(b.t==='ex')       return `<div id="ex-${b.id}" class="ex-box"></div>`;
+  if(b.t==='cl')       return `<div class="ex-box">${renderCL(b.items)}</div>`;
+  return '';
+}
+
+function renderCL(items){
+  return `<div class="ex-tag" style="margin-bottom:12px">📋 Regras diárias</div>`
+    + items.map((it,i)=>`<div class="check-item">
+        <div class="check-box" id="cb${i}" onclick="togCB(${i})">${svgi(IC.check,12,'white')}</div>
+        <span class="check-text" id="ct${i}">${it}</span>
+      </div>`).join('');
+}
+function togCB(i){
+  document.getElementById('cb'+i)?.classList.toggle('done');
+  document.getElementById('ct'+i)?.classList.toggle('done');
+}
+
+function renderAnchor(a){
+  const saved=S.favorites.includes(a);
+  return `<div class="anchor">
+    <p>${a}</p>
+    <button class="fav-btn ${saved?'saved':''}" onclick="togFav('${a.replace(/'/g,"\\'")}',this)">
+      ${svgi(IC.book,17,saved?'var(--gold)':'var(--text3)')}
+    </button>
+  </div>`;
+}
+function togFav(phrase,btn){
+  const i=S.favorites.indexOf(phrase);
+  if(i>=0){ S.favorites.splice(i,1); btn.classList.remove('saved'); btn.innerHTML=svgi(IC.book,17,'var(--text3)'); }
+  else { S.favorites.push(phrase); btn.classList.add('saved'); btn.innerHTML=svgi(IC.book,17,'var(--gold)'); toast('Frase salva ✦'); }
+}
+
+/* ═══════════════════════════════════════════
+   EXERCÍCIOS
+   ═══════════════════════════════════════════ */
+function initExercises(id){
+  if(id===1){ initHotspot(); initTimeline(); }
+  if(id===2) initSpotlight();
+  if(id===3) initAvoidMap();
+  if(id===4) initExternal();
+  if(id===5) initTriangle();
+  if(id===6) initTimer90();
+  if(id===7) initCommitment();
+}
+
+/* Hotspot — Capítulo 1 */
+function initHotspot(){
+  const w=document.getElementById('hs-wrap'); if(!w) return;
+  const pts=[
+    {x:'42%',y:'30%',l:'A',tip:'Coração acelerado: o sinal mais comum, e o mais interpretado como perigo.'},
+    {x:'50%',y:'54%',l:'B',tip:'Falta de ar: o sistema nervoso acelera a respiração para preparar fuga — mesmo sem ameaça.'},
+    {x:'28%',y:'44%',l:'C',tip:'Tensão muscular: o corpo se prepara para lutar ou correr, mesmo sem ameaça real.'},
+  ];
+  w.innerHTML=`<div style="position:relative;border-radius:12px;overflow:hidden;margin:16px 0">
+    <img src="${PHOTOS.ch1}" style="width:100%;height:175px;object-fit:cover;display:block;filter:brightness(.28) saturate(.4)" onerror="this.parentElement.style.background='var(--surface)'" alt="">
+    <div style="position:absolute;top:10px;left:12px;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.8px">TOQUE NOS PONTOS</div>
+    ${pts.map((p,i)=>`
+      <div class="hotspot" style="left:${p.x};top:${p.y}" onclick="showHsTip(${i})">${p.l}</div>
+      <div id="hst${i}" class="hs-tip" style="left:calc(${p.x} + 22px);top:${p.y}">${p.tip}</div>`).join('')}
+  </div>`;
+}
+function showHsTip(i){
+  document.querySelectorAll('.hs-tip').forEach(t=>t.classList.remove('show'));
+  const t=document.getElementById('hst'+i); if(t){ t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3500); }
+}
+
+/* Timeline — Cap 1 */
+function initTimeline(){
+  const el=document.getElementById('ex-timeline'); if(!el) return;
+  el.innerHTML=`<div class="ex-tag">✏️ EXERCÍCIO</div>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:12px">Em poucas palavras: onde você estava e o que estava fazendo na sua primeira crise?</p>
+  <textarea id="tl" placeholder="Eu estava..."></textarea>
+  <button class="btn btn-gold btn-full" style="margin-top:10px" onclick="saveTL()">Guardar e continuar</button>`;
+}
+function saveTL(){
+  const v=document.getElementById('tl')?.value.trim(); if(!v) return;
+  const el=document.getElementById('ex-timeline');
+  if(el) el.innerHTML=`<div class="ex-tag">✅ REGISTRADO</div><p style="font-style:italic;color:var(--text2);font-size:14px">"${v}"</p>`;
+  toast('Reflexão salva ✦');
+}
+
+/* Spotlight — Cap 2 */
+function initSpotlight(){
+  const el=document.getElementById('ex-spotlight'); if(!el) return;
+  el.innerHTML=`<div class="ex-tag">👁 DEMONSTRAÇÃO — EFEITO HOLOFOTE</div>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:14px">Toque para "acender a lanterna". Veja como o foco muda o que você percebe.</p>
+  <div id="sgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px;background:var(--bg);border-radius:10px;justify-items:center;margin-bottom:14px">
+    ${Array.from({length:10},(_,i)=>`<div class="spot-dot" id="sd${i}" style="background:var(--border2)"></div>`).join('')}
+  </div>
+  <button class="btn btn-gold btn-full" id="sbtn" onclick="togSpot()">Acender a lanterna</button>`;
+}
+function togSpot(){
+  S.spotOn=!S.spotOn;
+  for(let i=0;i<10;i++){
+    const d=document.getElementById('sd'+i); if(!d) continue;
+    if(S.spotOn){ d.style.background=i===4?'var(--gold3)':'var(--border)'; d.style.opacity=i===4?'1':'.12'; d.style.transform=i===4?'scale(1.5)':'scale(1)'; d.style.boxShadow=i===4?'0 0 14px rgba(200,150,60,.7)':'none'; }
+    else { d.style.background='var(--border2)'; d.style.opacity='1'; d.style.transform='scale(1)'; d.style.boxShadow='none'; }
+  }
+  const b=document.getElementById('sbtn'); if(b) b.textContent=S.spotOn?'Apagar a lanterna':'Acender a lanterna';
+}
+
+/* Avoid Map — Cap 3 */
+function initAvoidMap(){
+  const el=document.getElementById('ex-avoidmap'); if(!el) return;
+  const its=['Café','Exercício intenso','Qualquer exercício','Discussões','Lugares cheios','Dirigir sozinho','Ficar longe de casa','Álcool','Dormir pouco'];
+  el.innerHTML=`<div class="ex-tag">🗺 SEU MAPA DE EVITAÇÃO</div>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:12px">Toque no que você evita por medo das sensações. Sem julgamento.</p>
+  <div>${its.map(it=>`<span class="chip" onclick="togChip(this,'${it}')">${it}</span>`).join('')}</div>
+  <div id="avmsg" style="margin-top:12px;font-size:13px;color:var(--text3);min-height:18px"></div>`;
+}
+function togChip(el,v){
+  const i=S.avoidSel.indexOf(v);
+  if(i>=0){ S.avoidSel.splice(i,1); el.classList.remove('active'); }
+  else { S.avoidSel.push(v); el.classList.add('active'); }
+  const m=document.getElementById('avmsg');
+  if(m) m.textContent=S.avoidSel.length>=4?`${S.avoidSel.length} itens — esse padrão de expansão é exatamente o que o capítulo descreve.`:S.avoidSel.length>0?`${S.avoidSel.length} selecionado(s)`:'';
+}
+
+/* External Focus — Cap 4 */
+function initExternal(){
+  const el=document.getElementById('ex-external'); if(!el) return;
+  const its=['um som distante','uma textura perto de você','uma cor que chama atenção','uma temperatura no ar','um objeto com formato curioso'];
+  el.innerHTML=`<div class="ex-tag">🎧 PRÁTICA DE 30 SEGUNDOS</div>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:14px">Em vez de atenção interna, faça o oposto. Encontre ao seu redor:</p>
+  ${its.map((it,i)=>`<div class="check-item">
+    <div class="check-box" id="ecb${i}" onclick="extChk(${i},${its.length})">${svgi(IC.check,12,'white')}</div>
+    <span class="check-text" id="ect${i}">Encontre ${it}</span>
+  </div>`).join('')}
+  <p id="extdone" style="font-size:13px;color:var(--gold);margin-top:12px;display:none">✦ Repare como sua atenção foi para fora, não para dentro.</p>`;
+}
+function extChk(i,total){
+  if(document.getElementById('ecb'+i)?.classList.contains('done')) return;
+  document.getElementById('ecb'+i)?.classList.add('done');
+  document.getElementById('ect'+i)?.classList.add('done');
+  S.extCount++;
+  if(S.extCount>=total) document.getElementById('extdone').style.display='block';
+}
+
+/* Triangle — Cap 5 */
+function initTriangle(){
+  const el=document.getElementById('ex-triangle'); if(!el) return;
+  const ps={
+    fight:{l:'Não lutar',d:'Permitir a sensação sem tentar apagá-la à força. Sem respiração forçada, sem tensionar o corpo.'},
+    avoid:{l:'Não evitar',d:'Continuar a atividade que estava fazendo quando a sensação apareceu.'},
+    correct:{l:'Não corrigir',d:'Resistir ao impulso de checar, medir ou pesquisar. Cada checagem prolonga o ciclo.'},
+  };
+  el.innerHTML=`<div class="ex-tag">△ OS TRÊS PRINCÍPIOS</div>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:14px">Toque em cada princípio para revisar o que ele significa na prática.</p>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    ${Object.entries(ps).map(([k,p])=>`<button id="tri-${k}" onclick="selTri('${k}')" style="flex:1;padding:11px 6px;border-radius:10px;border:1px solid var(--border2);background:var(--bg);color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;font-family:var(--sans)">${p.l}</button>`).join('')}
+  </div>
+  <p id="tridesc" style="font-size:14px;color:var(--text2);min-height:48px;line-height:1.6;font-style:italic"></p>`;
+}
+function selTri(k){
+  const desc={fight:'Permitir a sensação sem tentar apagá-la à força. Sem respiração forçada, sem tensionar o corpo.',avoid:'Continuar a atividade que estava fazendo quando a sensação apareceu.',correct:'Resistir ao impulso de checar, medir ou pesquisar. Cada checagem prolonga o ciclo.'};
+  ['fight','avoid','correct'].forEach(key=>{
+    const b=document.getElementById('tri-'+key); if(!b) return;
+    b.style.background=key===k?'linear-gradient(135deg,var(--gold),var(--gold2))':'var(--bg)';
+    b.style.color=key===k?'#0A0A0A':'var(--text2)';
+    b.style.borderColor=key===k?'var(--gold)':'var(--border2)';
+  });
+  const d=document.getElementById('tridesc'); if(d) d.textContent=desc[k];
+}
+
+/* Timer 90s — Cap 6 */
+function initTimer90(){
+  const el=document.getElementById('ex-timer90'); if(!el) return;
+  const c=2*Math.PI*38;
+  el.innerHTML=`<div class="ex-tag">⏱ REGRA DOS 90 SEGUNDOS — PRATIQUE AGORA</div>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:16px">Inicie o cronômetro. Não precisa fazer nada além de esperar.</p>
+  <div style="display:flex;align-items:center;gap:18px">
+    <div class="timer-wrap">
+      <svg width="96" height="96" viewBox="0 0 96 96">
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C8963C"/><stop offset="100%" stop-color="#F5D170"/></linearGradient></defs>
+        <circle cx="48" cy="48" r="38" fill="none" stroke="var(--border2)" stroke-width="5"/>
+        <circle id="tarc" cx="48" cy="48" r="38" fill="none" stroke="url(#tg)" stroke-width="5"
+          stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}"
+          transform="rotate(-90 48 48)" style="transition:stroke-dashoffset 1s linear"/>
+      </svg>
+      <div class="timer-label" id="tdisp">1:30</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-gold btn-full" id="tbtn" onclick="togTimer()">Iniciar</button>
+      <button class="btn btn-ghost btn-full" onclick="rstTimer()">Zerar</button>
+    </div>
+  </div>
+  <p id="tdone" style="font-size:13px;color:var(--gold);margin-top:12px;display:none">✦ 90 segundos completos. Na prática, isso é só esperar — sem checar nada.</p>`;
+}
+function togTimer(){
+  if(S.timerRunning){ clearInterval(S.timerInt); S.timerRunning=false; const b=document.getElementById('tbtn'); if(b) b.textContent='Continuar'; return; }
+  if(S.timerSec<=0){ rstTimer(); return; }
+  S.timerRunning=true;
+  const b=document.getElementById('tbtn'); if(b) b.textContent='Pausar';
+  const total=2*Math.PI*38;
+  S.timerInt=setInterval(()=>{
+    S.timerSec--;
+    const m=Math.floor(S.timerSec/60), s=String(S.timerSec%60).padStart(2,'0');
+    const d=document.getElementById('tdisp'), a=document.getElementById('tarc');
+    if(d) d.textContent=`${m}:${s}`;
+    if(a) a.style.strokeDashoffset=String(total-((90-S.timerSec)/90)*total);
+    if(S.timerSec<=0){ clearInterval(S.timerInt); S.timerRunning=false; const b2=document.getElementById('tbtn'); if(b2) b2.textContent='Recomeçar'; const dm=document.getElementById('tdone'); if(dm) dm.style.display='block'; toast('90 segundos ✦'); }
+  },1000);
+}
+function rstTimer(){
+  clearInterval(S.timerInt); S.timerRunning=false; S.timerSec=90;
+  const d=document.getElementById('tdisp'), a=document.getElementById('tarc'), dm=document.getElementById('tdone'), b=document.getElementById('tbtn');
+  if(d) d.textContent='1:30'; if(a) a.style.strokeDashoffset=String(2*Math.PI*38); if(dm) dm.style.display='none'; if(b) b.textContent='Iniciar';
+}
+
+/* Commitment — Cap 7 */
+function initCommitment(){
+  const el=document.getElementById('ex-commitment'); if(!el) return;
+  const opts=['Vou esperar 90 segundos antes de checar qualquer coisa.','Vou continuar minha atividade mesmo se a sensação aparecer.','Vou reler o Módulo 02 sempre que perceber que voltei a checar demais.','Vou usar o Protocolo de Crise na próxima vez, em vez de entrar em pânico.'];
+  el.innerHTML=`<div class="ex-tag">🤝 SEU COMPROMISSO DESTA SEMANA</div>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:14px">Escolha uma coisa para praticar. Pequeno e específico funciona melhor.</p>
+  ${opts.map((o,i)=>`<button class="quiz-option" id="cm${i}" style="margin-bottom:8px;font-size:13.5px" onclick="selCom(${i})">
+    <span>${o}</span><span id="cmck${i}" style="display:none">${svgi(IC.check,15,'var(--gold)')}</span>
+  </button>`).join('')}
+  <p id="cmmsg" style="font-size:13px;color:var(--gold);margin-top:8px;display:none">✦ Combinado. Você vai encontrar isso de novo quando precisar.</p>`;
+}
+function selCom(i){
+  for(let k=0;k<4;k++){
+    const b=document.getElementById('cm'+k), c=document.getElementById('cmck'+k);
+    if(b){ b.style.borderColor=k===i?'var(--goldbdr)':'var(--border2)'; b.style.background=k===i?'var(--goldbg)':'var(--surface)'; }
+    if(c) c.style.display=k===i?'inline':'none';
+  }
+  document.getElementById('cmmsg').style.display='block';
+}
+
+/* ═══════════════════════════════════════════
+   PROTOCOLOS
+   ═══════════════════════════════════════════ */
+function openProto(type){ if(type==='crisis') S.crisisUses++; else S.nightUses++; drawProto(type,0); }
+
+function drawProto(type,step){
+  const steps=type==='crisis'?CRISIS_STEPS:NIGHT_STEPS;
+  const isLast=step===steps.length-1;
+  const gradBg=type==='crisis'?'linear-gradient(135deg,#B85C1A,#E8B84B)':'linear-gradient(135deg,#3A4F78,#6A7FA8)';
+  const acColor=type==='crisis'?'#E8B84B':'#7A9FD8';
+  const el=document.getElementById('overlay');
+  el.innerHTML=`
+  <div class="overlay fade-in" onclick="closeProto(event)">
+    <div class="modal-sheet slide-up" onclick="event.stopPropagation()">
+      <div class="modal-handle"></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <div style="width:36px;height:36px;border-radius:10px;background:${gradBg};display:flex;align-items:center;justify-content:center">
+          ${type==='crisis'?svgi(IC.zap,17,'#0A0A0A'):svgi(IC.moon,17,'white')}
+        </div>
+        <h2 style="font-size:16px;margin:0">${type==='crisis'?'Protocolo de crise':'Protocolo noturno'}</h2>
+        <button class="icon-btn" style="margin-left:auto" onclick="closeProto(null,true)">${svgi(IC.x,14)}</button>
+      </div>
+      <div class="step-dots">
+        ${steps.map((_,i)=>`<div class="step-dot ${i<=step?'done':''}" style="${i<=step?`background:${gradBg}`:''}"></div>`).join('')}
+      </div>
+      <!-- Breath orb -->
+      <div style="display:flex;flex-direction:column;align-items:center;padding:20px 0 14px;position:relative">
+        <div style="width:88px;height:88px;border-radius:50%;background:${gradBg};opacity:.07;position:absolute;top:14px"></div>
+        <div style="width:64px;height:64px;border-radius:50%;border:1.5px solid ${acColor};opacity:.2;position:absolute;top:26px"></div>
+        <div id="borb" style="width:44px;height:44px;border-radius:50%;background:${gradBg};animation:breathe-gold 4.5s ease-in-out infinite;margin-bottom:14px"></div>
+        <div id="bphase" style="font-size:13px;font-weight:600;color:${acColor};font-family:var(--serif)">respire normalmente</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:3px">você está seguro</div>
+      </div>
+      <p style="font-size:10px;font-weight:700;color:${acColor};letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px">Passo ${step+1} de ${steps.length}</p>
+      <h2 style="margin-bottom:10px">${steps[step].ti}</h2>
+      <p style="font-size:15px;line-height:1.65">${steps[step].tx}</p>
+      <div style="display:flex;gap:10px;margin-top:22px">
+        ${step>0?`<button class="btn btn-ghost" onclick="drawProto('${type}',${step-1})">Voltar</button>`:''}
+        ${!isLast
+          ?`<button class="btn btn-full" style="background:${gradBg};color:${type==='crisis'?'#0A0A0A':'white'};flex:1" onclick="drawProto('${type}',${step+1})">Próximo passo</button>`
+          :`<button class="btn btn-full" style="background:${gradBg};color:${type==='crisis'?'#0A0A0A':'white'};flex:1" onclick="closeProto(null,true)">Concluir</button>`}
+      </div>
+    </div>
+  </div>`;
+  startBreath(acColor);
+}
+
+function startBreath(col){
+  clearInterval(S.breathInt);
+  const phases=[{l:'Inspire...',ms:4000},{l:'Segure...',ms:7000},{l:'Expire...',ms:8000}];
+  let pi=0;
+  function set(p){
+    const orb=document.getElementById('borb'), ph=document.getElementById('bphase');
+    if(!orb||!ph){ clearInterval(S.breathInt); return; }
+    orb.style.animation=`breathe-gold ${p.ms/1000}s ease-in-out infinite`;
+    ph.textContent=p.l; ph.style.color=col;
+  }
+  set(phases[0]);
+  S.breathInt=setInterval(()=>{ pi=(pi+1)%phases.length; set(phases[pi]); },phases[pi].ms);
+}
+
+function closeProto(e,force){
+  if(e&&!force&&e.target!==document.querySelector('.overlay')) return;
+  clearInterval(S.breathInt);
+  document.getElementById('overlay').innerHTML='';
+}
+
+/* ═══════════════════════════════════════════
+   DIÁRIO
+   ═══════════════════════════════════════════ */
+function renderJournal(){
+  const el=document.getElementById('v-journal');
+  el.innerHTML=`
+  <div class="eyebrow" style="margin-bottom:4px">Diário do ciclo</div>
+  <h2 style="margin-bottom:16px">Registre seus dias</h2>
+  <div style="background:var(--surface);border:1px solid var(--goldbdr);border-radius:14px;padding:16px;margin-bottom:20px">
+    <div class="label" style="margin-bottom:10px">Como foi hoje?</div>
+    <div class="mood-row">
+      ${['😔','😟','😐','🙂','😌'].map((e,i)=>`<button class="mood-btn ${i===S.selMood?'sel':''}" onclick="pickMood(${i})">${e}</button>`).join('')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+      <label style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><input type="checkbox" id="jup" style="accent-color:var(--gold)"> Usei um protocolo hoje</label>
+      <label style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><input type="checkbox" id="jnc" style="accent-color:var(--gold)"> Não chequei o corpo</label>
+      <label style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><input type="checkbox" id="jna" style="accent-color:var(--gold)"> Não evitei nada por medo</label>
+    </div>
+    <textarea id="jnote" placeholder="Observação livre (opcional)..." style="height:60px"></textarea>
+    <button class="btn btn-gold btn-full" style="margin-top:10px" onclick="saveJ()">Salvar registro</button>
+  </div>
+  <div class="label" style="margin-bottom:10px">Registros anteriores</div>
+  ${!S.journal.length?`<p style="color:var(--text3);font-size:14px">Ainda sem registros. Comece hoje.</p>`:''}
+  ${[...S.journal].reverse().map(e=>`<div class="journal-entry">
+    <div class="journal-date">${e.date}</div>
+    <div style="font-size:22px;margin-bottom:6px">${['😔','😟','😐','🙂','😌'][e.mood]}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:${e.note?'8px':'0'}">
+      ${e.usedP?`<span class="badge-chip" style="font-size:11px">✓ Usou protocolo</span>`:''}
+      ${e.noC ?`<span class="badge-chip" style="font-size:11px">✓ Não checou</span>`:''}
+      ${e.noA ?`<span class="badge-chip" style="font-size:11px">✓ Não evitou</span>`:''}
+    </div>
+    ${e.note?`<p style="font-size:13.5px;color:var(--text2);margin:0;font-style:italic">"${e.note}"</p>`:''}
+  </div>`).join('')}`;
+}
+function pickMood(m){ S.selMood=m; renderJournal(); }
+function saveJ(){
+  const note=document.getElementById('jnote')?.value.trim();
+  S.journal.push({ date:new Date().toLocaleDateString('pt-BR'), mood:S.selMood, note, usedP:document.getElementById('jup')?.checked, noC:document.getElementById('jnc')?.checked, noA:document.getElementById('jna')?.checked });
+  toast('Registro salvo ✦'); renderJournal();
+}
+
+/* ═══════════════════════════════════════════
+   BIBLIOTECA
+   ═══════════════════════════════════════════ */
+function renderLibrary(){
+  const allA=CHAPTERS.flatMap(c=>c.anchors);
+  const el=document.getElementById('v-library');
+  el.innerHTML=`
+  <div class="eyebrow" style="margin-bottom:4px">Biblioteca</div>
+  <h2 style="margin-bottom:6px">Frases-âncora</h2>
+  <p style="font-size:13.5px;color:var(--text3);margin-bottom:20px">Salve as frases que ressoam com você durante a leitura dos módulos.</p>
+  ${S.favorites.length?`
+    <div class="label" style="margin-bottom:10px">Suas salvas (${S.favorites.length})</div>
+    ${S.favorites.map(f=>`<div class="anchor" style="margin-bottom:10px">
+      <p>${f}</p>
+      <button class="fav-btn saved" onclick="togFavLib('${f.replace(/'/g,"\\'")}',this)">${svgi(IC.book,17,'var(--gold)')}</button>
+    </div>`).join('')}
+    <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+  `:`<p style="font-size:14px;color:var(--text3);margin-bottom:18px">Nenhuma frase salva ainda. Leia os módulos e toque no marcador dourado.</p>`}
+  <div class="label" style="margin-bottom:10px">Todas as frases do guia</div>
+  ${allA.map(a=>{
+    const sv=S.favorites.includes(a);
+    return `<div class="anchor" style="margin-bottom:10px">
+      <p>${a}</p>
+      <button class="fav-btn ${sv?'saved':''}" onclick="togFavLib('${a.replace(/'/g,"\\'")}',this)">${svgi(IC.book,17,sv?'var(--gold)':'var(--text3)')}</button>
+    </div>`;
+  }).join('')}`;
+}
+function togFavLib(phrase,btn){
+  const i=S.favorites.indexOf(phrase);
+  if(i>=0){ S.favorites.splice(i,1); toast('Frase removida'); }
+  else { S.favorites.push(phrase); toast('Frase salva ✦'); }
+  renderLibrary();
+}
+
+/* ═══════════════════════════════════════════
+   INICIALIZAÇÃO
+   ═══════════════════════════════════════════ */
+renderOnboard();
+showView('onboard');
+</script>
+</body>
+</html>
